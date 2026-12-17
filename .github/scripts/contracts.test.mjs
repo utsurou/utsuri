@@ -29,9 +29,10 @@ for (const [name, file, before, after, error] of [
   });
 }
 
-test('requires the engineering team as the only owner for every path', () => {
-  for (const change of ['', '* @other/engineering', '* @utsurou/engineering @someone',
-                        'docs/ @utsurou/engineering', owners + '\n*.md @someone']) {
+test('requires the Utsuri team as the only owner for every path', () => {
+  for (const change of ['', '* @other/utsuri', '* @utsurou/engineering',
+                        '* @utsurou/utsuri @someone', 'docs/ @utsurou/utsuri',
+                        owners + '\n*.md @someone']) {
     assert.throws(() => checkReview(change, policy, workflow), /CODEOWNERS/);
   }
 });

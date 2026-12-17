@@ -105,7 +105,7 @@ Before merging, require a passing `skeleton` check, resolved conversations
 and approval from at least one independent [code owner](.github/CODEOWNERS).
 The latest reviewable push needs approval from someone else. If the
 assigned reviewer contributed to the change, request a different member
-of Engineering under **Reviewers**. The workflow removes earlier pending
+of Utsuri under **Reviewers**. The workflow removes earlier pending
 individual requests. It leaves team requests, bot requests and submitted
 reviews in place. If the diff changes, repeat the affected
 checks and obtain fresh approval. Squash the approved change into `main`.
@@ -120,7 +120,7 @@ under **Settings → Rules → Rulesets**. Verify that the rule is active on
 `main`, with no bypass entries. Enable squash merging and automatic
 deletion of merged branches in repository settings.
 
-Give the visible `@utsurou/engineering` team write access. Check that
+Give the visible `@utsurou/utsuri` team write access. Check that
 GitHub recognizes the [code owner](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 on `main`. In the team's [review settings](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team),
 enable round robin for one reviewer and notify only requested members.

@@ -84,7 +84,7 @@ checks and the following trials.
 | Check | Expected evidence |
 | --- | --- |
 | Documentation | Required IDs are present and unique, each row links to evidence, and the diagram preserves the retry key. Local links and JSON examples parse. |
-| Merge policy | The [ruleset](../.github/rulesets/main.json) requires one code owner approval and the matching Actions job. [CODEOWNERS](../.github/CODEOWNERS) assigns every path to `@utsurou/engineering`. [Verify reviewer assignment and enforcement on GitHub](../CONTRIBUTING.md#configure-merge-protection). |
+| Merge policy | The [ruleset](../.github/rulesets/main.json) requires one code owner approval and the matching Actions job. [CODEOWNERS](../.github/CODEOWNERS) assigns every path to `@utsurou/utsuri`. [Verify reviewer assignment and enforcement on GitHub](../CONTRIBUTING.md#configure-merge-protection). |
 | PostgreSQL | A host client writes through the published port, reconnects after container recreation and reads the same row. A wrong password must produce a password authentication error. |
 
 The repository check also flags local configuration files and selected

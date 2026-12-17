@@ -38,8 +38,8 @@ export function checkReview(owners, ruleset, workflow) {
   const entries = owners.split(/\r?\n/).map(line => line.trim())
     .filter(line => line && !line.startsWith('#'));
   assert.equal(entries.length, 1, 'Use one shared CODEOWNERS rule');
-  assert.deepEqual(entries[0].toLowerCase().split(/\s+/), ['*', '@utsurou/engineering'],
-    'Route every path to @utsurou/engineering alone in CODEOWNERS');
+  assert.deepEqual(entries[0].toLowerCase().split(/\s+/), ['*', '@utsurou/utsuri'],
+    'Route every path to @utsurou/utsuri alone in CODEOWNERS');
 
   const policy = JSON.parse(ruleset);
   assert.equal(policy.target, 'branch');
