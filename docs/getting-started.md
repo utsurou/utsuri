@@ -37,7 +37,7 @@ Run these commands in PowerShell, Linux or macOS. Stop if a command fails.
 npm --prefix web ci --ignore-scripts
 npm --prefix .github/scripts ci --ignore-scripts
 node .github/scripts/check-repository.mjs
-node --test .github/scripts/contracts.test.mjs
+node --test ".github/scripts/*.test.mjs"
 node .github/scripts/check-database.mjs --disposable
 ```
 

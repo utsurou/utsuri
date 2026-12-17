@@ -27,6 +27,24 @@ data. Remove credentials, customer information and personal paths from
 commands, screenshots and logs. Never repeat a live customer transaction
 to reproduce a bug.
 
+## Assign an issue
+
+After triage, add the `ready` label to an open issue. If the issue has
+no assignee, [Assign work](.github/workflows/assignment.yml) picks the
+next writer in the rotation. An existing assignment takes precedence.
+
+To hand off an issue, select the new person under **Assignees**. The
+workflow removes earlier individual assignees. To leave the issue
+unassigned, clear the assignee. Remove and reapply `ready` to request a
+new turn. Only automated assignments count toward the rotation, even
+if a simultaneous manual assignment immediately replaces one.
+
+Maintainers set the `ISSUE_ROTATION` repository variable to a comma-separated
+list of GitHub usernames in rotation order. Update it when membership
+changes. The workflow skips users without write access. It finds the last
+automated assignment in the repository's issue events. If no eligible
+writer is available, check the failed run before retrying.
+
 ## Fix a bug
 
 1. **Report the failure.** Try to reproduce it on the affected revision
@@ -83,7 +101,9 @@ Before merging, require a passing `skeleton` check, resolved conversations
 and approval from at least one independent [code owner](.github/CODEOWNERS).
 The latest reviewable push needs approval from someone else. If the
 assigned reviewer contributed to the change, request a different member
-of Engineering. If the diff changes, repeat the affected
+of Engineering under **Reviewers**. The workflow removes earlier pending
+individual requests. It leaves team requests, bot requests and submitted
+reviews in place. If the diff changes, repeat the affected
 checks and obtain fresh approval. Squash the approved change into `main`.
 
 ### Configure merge protection

@@ -1,0 +1,48 @@
+name: Assign work
+
+on:
+  issues:
+    types: [labeled, assigned]
+  pull_request_target:
+    branches: [main]
+    types: [review_requested]
+
+permissions: {}
+
+jobs:
+  assign:
+    if: >-
+      github.event_name == 'issues' &&
+      (github.event.action == 'assigned' || github.event.label.name == 'ready')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: issue-rotation
+      queue: max
+    permissions:
+      contents: read
+      issues: write
+    steps: &steps
+      # Both triggers use the default branch SHA. Never run the PR head with write access.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Apply assignment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_ROTATION: ${{ vars.ISSUE_ROTATION }}
+        run: node .github/scripts/assignment.mjs
+
+  review:
+    if: github.event_name == 'pull_request_target' && github.event.requested_reviewer.type == 'User'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: review-${{ github.event.pull_request.number }}
+      queue: max
+    permissions:
+      contents: read
+      pull-requests: write
+    steps: *steps

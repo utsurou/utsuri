@@ -37,7 +37,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           npm --prefix .github/scripts ci --ignore-scripts --no-fund --no-audit
           node .github/scripts/check-repository.mjs
-          node --test .github/scripts/contracts.test.mjs
+          node --test .github/scripts/*.test.mjs
 
       - name: Resolve dependencies and compile Java sources
         run: sh mvnw -B -ntp test-compile
