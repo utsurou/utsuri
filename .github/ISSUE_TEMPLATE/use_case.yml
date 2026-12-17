@@ -1,0 +1,15 @@
+name: Share a use case
+description: Tell us how you used Utsuri and what you learned.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sharing is optional. This issue is public. Leave out credentials,
+        customer records and confidential details.
+  - type: textarea
+    id: use
+    attributes:
+      label: How did you use Utsuri?
+      description: A few sentences about the problem, what you tried and what happened are enough.
+    validations:
+      required: true

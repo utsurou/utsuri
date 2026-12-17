@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skeleton:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.nvmrc
+          package-manager-cache: false
+
+      - name: Check the public files, requirements and merge rules
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          npm --prefix .github/scripts ci --ignore-scripts --no-fund --no-audit
+          node .github/scripts/check-repository.mjs
+          node --test .github/scripts/contracts.test.mjs
+
+      - name: Resolve dependencies and compile Java sources
+        run: sh mvnw -B -ntp test-compile
+
+      - name: Install locked web dependencies
+        run: npm --prefix web ci --ignore-scripts --no-fund --no-audit
+
+      - name: Check host access, PostgreSQL authentication and persistence
+        run: node .github/scripts/check-database.mjs --disposable

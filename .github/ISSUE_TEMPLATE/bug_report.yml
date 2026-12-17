@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a failure in the repository, documentation or application.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing reports. Report one-off failures even without a replay.
+        Use test data when trying to reproduce the failure.
+        Remove secrets, personal paths and customer data.
+
+        The placeholders illustrate a real report from another project,
+        [Inspect #7315](https://github.com/UKGovernmentBEIS/inspect_ai/issues/7315)
+        and its [verification](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7319).
+        Replace them with your own observations.
+  - type: textarea
+    id: impact
+    attributes:
+      label: What failed and who was affected?
+      description: Describe the task and what the failure prevented.
+      placeholder: |
+        The evaluation saved its log. The viewer started, but I could not
+        open the log using the same directory argument.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Revision and environment
+      description: Include the commit or version, platform and relevant configuration.
+      placeholder: Inspect cc950fcde on macOS, local log directory
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How did you encounter the failure?
+      description: Give the starting state and steps. If it happened once, say what you tried to repeat.
+      placeholder: |
+        1. Save a test log in a sibling directory named logs.
+        2. Run inspect view --log-dir ../logs and open the viewer.
+        3. Point the viewer at the same directory using its absolute path.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what did you observe?
+      description: Include the smallest useful output and a working comparison if available.
+      placeholder: |
+        Both paths should list the same log. The relative path returned HTTP 403.
+        With the absolute path I could list and open the log.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Link a redacted trace, failing check or related report. Distinguish a suspected cause from what you verified.

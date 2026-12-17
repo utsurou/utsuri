@@ -1,0 +1,28 @@
+# Local tools and operating system files
+.idea/
+.serena/
+.vscode/
+.cursor/
+AGENTS.md
+CLAUDE.md
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+
+# Build output and local test reports
+target/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
