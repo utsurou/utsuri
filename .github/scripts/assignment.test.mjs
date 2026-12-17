@@ -7,14 +7,14 @@ import { route } from './assignment.mjs';
 const user = login => ({ login, type: 'User', permissions: { push: true } });
 const [a, b, c] = ['alice', 'bob', 'carol'].map(user);
 const bot = { login: 'github-actions[bot]', type: 'Bot' };
-const issue = { number: 7, state: 'open', labels: [{ name: 'ready' }], assignees: [] };
-const ready = { action: 'labeled', label: { name: 'ready' }, issue, sender: a };
+const issue = { number: 7, state: 'open', labels: [], assignees: [] };
+const opened = { action: 'opened', issue, sender: a };
 const added = (person, id, event = 'assigned') =>
   ({ event, id, assignee: person, requested_reviewer: person });
 
 test('assignment jobs use trusted code and separate write permissions', () => {
   const workflow = parse(readFileSync('.github/workflows/assignment.yml', 'utf8'));
-  assert.deepEqual(workflow.on.issues.types, ['labeled', 'assigned']);
+  assert.deepEqual(workflow.on.issues.types, ['opened', 'assigned']);
   assert.deepEqual(workflow.on.pull_request_target, { branches: ['main'], types: ['review_requested'] });
   assert.deepEqual(workflow.permissions, {});
   const { assign, review } = workflow.jobs;
@@ -51,11 +51,11 @@ function fixture(item = issue, events = [], history = []) {
   return { writes, api };
 }
 
-test('ready issues rotate across eligible writers and wrap, even after a manual change', async () => {
+test('new issues without labels rotate across eligible writers and wrap, even after a manual change', async () => {
   const history = [];
   for (const person of [a, b, c, a]) {
     const { api, writes } = fixture(issue, [], history);
-    await route(ready, 'alice,read,bob,pending,carol', api);
+    await route(opened, 'alice,read,bob,pending,carol', api);
     assert.deepEqual(writes, [['issues/7/assignees', 'POST', { assignees: [person.login] }]]);
     history.unshift({ ...added(person, history.length + 1), actor: bot, issue: { number: 5 } });
     history.unshift({ ...added(a, history.length + 1), actor: b, issue: { number: 5 } });
@@ -63,21 +63,21 @@ test('ready issues rotate across eligible writers and wrap, even after a manual 
   }
 });
 
-test('a delayed ready event respects current labels, state and manual decisions', async () => {
+test('a delayed opened event respects current state and manual decisions', async () => {
   for (const [item, events] of [
-    [{ ...issue, labels: [] }, []], [{ ...issue, state: 'closed' }, []],
+    [{ ...issue, state: 'closed' }, []], [{ ...issue, pull_request: {} }, []],
     [{ ...issue, assignees: [c] }, []],
-    [issue, [{ event: 'labeled', label: ready.label, id: 1 }, { event: 'unassigned', id: 2 }]]
+    [issue, [{ event: 'unassigned', id: 2 }]]
   ]) {
     const { api, writes } = fixture(item, events);
-    await route(ready, 'alice,bob', api);
+    await route(opened, 'alice,bob', api);
     assert.deepEqual(writes, []);
   }
 });
 
 test('a manual assignment during the additive POST wins the race', async () => {
   const { api, writes } = fixture();
-  await route(ready, 'alice,bob', async (...args) => {
+  await route(opened, 'alice,bob', async (...args) => {
     const response = await api(...args);
     if (args[1] === 'POST') response.assignees.push(b);
     return response;
@@ -90,8 +90,20 @@ test('a manual assignment during the additive POST wins the race', async () => {
 
 test('no eligible writer fails visibly without assigning an outsider', async () => {
   const { api, writes } = fixture();
-  await assert.rejects(route(ready, 'read,pending', api), /No eligible writers/);
+  await assert.rejects(route(opened, 'read,pending', api), /No eligible writers/);
   assert.deepEqual(writes, []);
+});
+
+test('labels, reopened issues and repeated deliveries do not consume another turn', async () => {
+  for (const [event, item] of [
+    [{ ...opened, action: 'labeled', label: { name: 'ready' } }, issue],
+    [{ ...opened, action: 'reopened' }, issue],
+    [opened, { ...issue, assignees: [a] }]
+  ]) {
+    const { api, writes } = fixture(item);
+    await route(event, 'alice,bob', api);
+    assert.deepEqual(writes, []);
+  }
 });
 
 test('a manual issue assignment keeps the newest person and ignores stale deliveries', async () => {

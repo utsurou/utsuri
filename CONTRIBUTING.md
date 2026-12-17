@@ -29,15 +29,19 @@ to reproduce a bug.
 
 ## Assign an issue
 
-After triage, add the `ready` label to an open issue. If the issue has
-no assignee, [Assign work](.github/workflows/assignment.yml) picks the
-next writer in the rotation. An existing assignment takes precedence.
+When an issue opens without an assignee, [Assign work](.github/workflows/assignment.yml)
+picks the next writer in the rotation. That person investigates the report,
+asks for missing details and decides whether to implement, redirect or close
+it. Assignment does not establish that a bug is confirmed.
+
+An existing assignment takes precedence. The `ready` label can record
+triage completion, but it does not trigger assignment.
 
 To hand off an issue, select the new person under **Assignees**. The
 workflow removes earlier individual assignees. To leave the issue
-unassigned, clear the assignee. Remove and reapply `ready` to request a
-new turn. Only automated assignments count toward the rotation, even
-if a simultaneous manual assignment immediately replaces one.
+unassigned, clear the assignee. Reopening an issue or changing its labels
+does not assign someone again. Only automated assignments count toward
+the rotation, even if a simultaneous manual assignment immediately replaces one.
 
 Maintainers set the `ISSUE_ROTATION` repository variable to a comma-separated
 list of GitHub usernames in rotation order. Update it when membership

@@ -41,19 +41,15 @@ async function nextWriter(api, roster) {
   return eligible[0];
 }
 
-async function assignReady(api, number, roster) {
+async function assignOpened(api, number, roster) {
   const path = `issues/${number}`;
-  const eligible = issue => issue.state === 'open' && !issue.pull_request &&
-    !issue.assignees.length && issue.labels.some(label => label.name === 'ready');
+  const eligible = issue => issue.state === 'open' && !issue.pull_request && !issue.assignees.length;
   if (!eligible(await api(path))) return;
   const login = await nextWriter(api, roster);
-  let labeled = 0;
-  let removed = 0;
   for await (const event of list(api, path + '/events')) {
-    if (event.event === 'labeled' && event.label.name === 'ready') labeled = Math.max(labeled, event.id);
-    if (event.event === 'unassigned') removed = Math.max(removed, event.id);
+    if (event.event === 'unassigned') return;
   }
-  if (removed > labeled || !eligible(await api(path))) return;
+  if (!eligible(await api(path))) return;
   const updated = await api(path + '/assignees', 'POST', { assignees: [login] });
   if (!updated.assignees.some(user => user.login.toLowerCase() === login)) {
     throw new Error('GitHub did not assign the selected writer');
@@ -94,8 +90,8 @@ async function replacePrevious(api, event, number) {
 }
 
 export async function route(event, roster, api = github) {
-  if (event.action === 'labeled' && event.label.name === 'ready') {
-    await assignReady(api, event.issue.number, roster);
+  if (event.action === 'opened' && event.issue) {
+    await assignOpened(api, event.issue.number, roster);
   } else if (event.action === 'assigned' || event.action === 'review_requested') {
     await replacePrevious(api, event, (event.issue ?? event.pull_request).number);
   }

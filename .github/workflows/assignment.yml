@@ -2,7 +2,7 @@ name: Assign work
 
 on:
   issues:
-    types: [labeled, assigned]
+    types: [opened, assigned]
   pull_request_target:
     branches: [main]
     types: [review_requested]
@@ -13,7 +13,7 @@ jobs:
   assign:
     if: >-
       github.event_name == 'issues' &&
-      (github.event.action == 'assigned' || github.event.label.name == 'ready')
+      (github.event.action == 'assigned' || github.event.action == 'opened')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
