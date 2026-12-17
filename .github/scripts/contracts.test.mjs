@@ -29,11 +29,11 @@ for (const [name, file, before, after, error] of [
   });
 }
 
-test('rejects missing or duplicate owners', () => {
-  assert.throws(() => checkReview('', policy, workflow), /CODEOWNERS/);
-  const names = owners.trim().split(/\s+/);
-  names[1] = names[2];
-  assert.throws(() => checkReview(names.join(' '), policy, workflow), /distinct/);
+test('requires the engineering team as the only owner for every path', () => {
+  for (const change of ['', '* @other/engineering', '* @utsurou/engineering @someone',
+                        'docs/ @utsurou/engineering', owners + '\n*.md @someone']) {
+    assert.throws(() => checkReview(change, policy, workflow), /CODEOWNERS/);
+  }
 });
 
 for (const [field, value] of [

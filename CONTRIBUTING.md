@@ -81,8 +81,9 @@ revision separately.
 
 Before merging, require a passing `skeleton` check, resolved conversations
 and approval from at least one independent [code owner](.github/CODEOWNERS).
-The latest reviewable push needs approval from someone else. Anyone on
-the list can review any file. If the diff changes, repeat the affected
+The latest reviewable push needs approval from someone else. If the
+assigned reviewer contributed to the change, request a different member
+of Engineering. If the diff changes, repeat the affected
 checks and obtain fresh approval. Squash the approved change into `main`.
 
 ### Configure merge protection
@@ -93,11 +94,18 @@ access, confirm the `skeleton` check runs in GitHub Actions and
 [import the ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository)
 under **Settings → Rules → Rulesets**. Verify that the rule is active on
 `main`, with no bypass entries. Enable squash merging and automatic
-deletion of merged branches in repository settings. Then grant each
-[code owner](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
-write access and verify that GitHub recognizes the owners on `main`.
+deletion of merged branches in repository settings.
+
+Give the visible `@utsurou/engineering` team write access. Check that
+GitHub recognizes the [code owner](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+on `main`. In the team's [review settings](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team),
+enable round robin for one reviewer and notify only requested members.
+Select **Count existing requests** so a member already requested for
+review counts toward the limit of one.
+Check a ready PR against `main` with an eligible reviewer available.
+Expect one individual request. GitHub may also display the team until
+that reviewer responds. If everyone is busy, the request stays with the team.
 
 Confirm that an unapproved PR cannot merge and that changing an approved
 diff requires fresh review. Reviewers must check for coauthors and other
-contributors themselves. Listing several owners requests their reviews
-without choosing a single reviewer.
+contributors themselves.
