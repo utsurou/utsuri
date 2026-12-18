@@ -59,9 +59,8 @@ export function checkReview(owners, ruleset, workflow) {
   const checks = rules.get('required_status_checks');
   assert.equal(checks?.strict_required_status_checks_policy, true, 'Require an up-to-date branch');
   const ci = parse(workflow);
-  for (const event of ['pull_request', 'push']) {
-    assert(ci.on?.[event]?.branches?.includes('main'), 'Missing main trigger for ' + event);
-  }
+  assert(ci.on?.pull_request?.branches?.includes('main'), 'Missing main trigger for pull_request');
+  assert(Object.hasOwn(ci.on, 'push') && ci.on.push === null, 'Run CI on every branch push');
   const jobs = Object.entries(ci.jobs).map(([id, job]) => job.name ?? id);
   assert(checks.required_status_checks.some(check =>
     check.context === 'skeleton' && check.integration_id === 15368),

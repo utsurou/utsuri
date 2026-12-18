@@ -54,3 +54,9 @@ test('rejects a mismatch in either the required check or the CI job', () => {
   assert.throws(() => checkReview(owners, policy.replace('"skeleton"', '"other"'), workflow), /Require skeleton/);
   assert.throws(() => checkReview(owners, policy, workflow.replace('skeleton:', 'other:')), /CI job/);
 });
+
+test('requires CI on branch pushes before a PR is opened', () => {
+  assert.throws(() => checkReview(owners, policy,
+    workflow.replace(/  push:\n(?:    branches: \[main\]\n)?/,
+      '  push:\n    branches: [main]\n')), /branch push/);
+});

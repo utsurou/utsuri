@@ -68,9 +68,15 @@ the failure can be demonstrated.
 
 ## Submit a pull request
 
-Create a branch from the current `main` in your clone or fork. Open a
-pull request against `main` for every change, including documentation.
-Use a draft until the change is ready for review.
+Create a branch from the current `main`. Run the applicable
+[local checks](docs/getting-started.md#check-the-dependencies), push your
+branch and inspect its CI result in GitHub Actions before opening a PR.
+CI runs on every branch push and on PRs targeting `main`.
+
+Open a pull request against `main` for every change, including documentation.
+Report failed and skipped checks in the PR. Use a draft for unfinished
+work or to investigate a CI failure. A passing branch run does not replace
+the required check on the current PR revision.
 
 Use the [PR template](.github/pull_request_template.md). Describe the user
 impact, link the issue or requirement and identify what must stay unchanged.
