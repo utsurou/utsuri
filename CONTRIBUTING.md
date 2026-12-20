@@ -18,7 +18,7 @@ definitions.
 | Form | When to use it | What helps someone check it |
 | --- | --- | --- |
 | [Bug report](.github/ISSUE_TEMPLATE/bug_report.yml) | You observed a failure | Affected revision, impact, steps, expected and actual results, and a working comparison |
-| [Change request](.github/ISSUE_TEMPLATE/change_request.yml) | You need different behavior | A concrete use case, source, proposed outcome and a test that would catch a regression |
+| [Engineering issue](.github/ISSUE_TEMPLATE/change_request.yml) | You need a feature, a maintenance change or a documentation update | The problem, supporting evidence, expected outcome and a check a reviewer can repeat |
 | [Share a use case](.github/ISSUE_TEMPLATE/use_case.yml) | You want to tell us how you used the design or software | What you tried and what happened. Sharing is optional. |
 
 A failure that happened only once is worth reporting. Include the last
