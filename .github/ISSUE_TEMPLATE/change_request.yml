@@ -1,27 +1,29 @@
-name: Change request
-description: Propose a change and explain how a reviewer could verify it.
+name: Engineering issue
+description: Describe work for Utsuri and how someone can verify the result.
 body:
   - type: markdown
     attributes:
       value: |
-        Search existing issues and pull requests for overlapping work. The examples
-        use the order retry contract. Its acceptance test has yet to run.
-        Keep customer data and credentials out of your request.
+        Search existing issues and pull requests for overlapping work.
+        Keep customer data and credentials out of the issue.
   - type: textarea
     id: problem
     attributes:
-      label: Who needs this change and why?
-      description: Describe the workflow, the point of failure and the cost of leaving it unresolved.
+      label: Problem
+      description: Who runs into this, and what happens today?
       placeholder: |
         The server saves an order but the browser loses the response.
         The operator cannot tell whether submitting again will create a duplicate.
     validations:
       required: true
   - type: textarea
-    id: source
+    id: evidence
     attributes:
-      label: What supports the request?
-      description: Link a requirement, prior issue, source document or observation. Identify what is still uncertain.
+      label: Evidence
+      description: |
+        Link the requirement, related issue, or observed result. For a bug,
+        include the affected revision, the shortest reproduction, and what
+        you expected to happen.
       placeholder: |
         docs/acceptance.md defines the lost response test. How often this
         happens in production is unknown.
@@ -30,7 +32,8 @@ body:
   - type: textarea
     id: outcome
     attributes:
-      label: What should change and what must keep working?
+      label: Expected outcome
+      description: Describe what should work when this is done. Name any behavior this change must preserve.
       placeholder: |
         Retry should return the saved order. Starting a new order with the
         same amount and description should still create a different ID.
@@ -39,19 +42,13 @@ body:
   - type: textarea
     id: verification
     attributes:
-      label: How could someone independently check it?
-      description: Give a concrete input and the observation that would disprove success.
+      label: How to verify
+      description: |
+        Give a teammate a check they can repeat and the expected result.
+        Include a failure case where it helps prove the check works.
       placeholder: |
         Submit the ₹1,200 test order. Suppress the response after the server
         commits. Read the ID through a separate connection before retrying.
         A different ID or two matching rows would fail the check.
     validations:
       required: true
-  - type: textarea
-    id: tradeoffs
-    attributes:
-      label: Alternatives and trade-offs
-      description: Include an alternative, what it would miss and any compatibility concerns.
-      placeholder: |
-        Matching only on amount and description would also collapse two
-        intentional purchases with the same details.
