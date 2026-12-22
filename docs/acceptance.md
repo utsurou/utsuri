@@ -84,6 +84,14 @@ from P. Comparing P to the PR head cannot establish which order code ran.
    directly. The ID, description, `120000` paise, `INR` and `open` must match
    PostgreSQL. The page must show **₹1,200** and **Open**.
 
+**Resource observations.** During the trial, watch the Spring Boot process
+with `top` or Task Manager. In a second terminal, run `docker compose stats db`
+from the repository root for the local PostgreSQL container. Record the
+environment and the CPU and memory readings for each during the retry.
+If the retry finishes between samples, record that the sample missed it.
+These readings help diagnose delays. Use the saved ID and row counts to
+judge recovery.
+
 ## Interrupted order recovery
 
 Start after step 3 for post-commit cases. For delayed writes, validation,

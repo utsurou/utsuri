@@ -8,6 +8,10 @@ yet. You do not need payment credentials or a GitHub token.
 
 ## Prerequisites
 
+The local setup and CI require no GPU or model download. The application
+and PostgreSQL must also run on CPU alone. See [how to observe a retry](acceptance.md#lost-response-after-commit)
+once the order screen is available.
+
 Run the commands from the repository root. Use PowerShell on Windows
 or a shell on Linux or macOS. Start the Docker engine first.
 
